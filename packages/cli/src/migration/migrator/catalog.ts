@@ -104,6 +104,21 @@ const PNPM_MINIMUM_RELEASE_AGE_EXCLUDES = [
   ...VITEST_AGE_GATE_EXEMPT_PACKAGES,
 ] as const;
 
+// True when pnpm's `minimumReleaseAge` gate actually holds anything back. The
+// gate is off for an absent/null value (pnpm < 11) and for `0` or any negative
+// value, which pnpm (and Vite+'s own installer override, see
+// crates/vp_setup/src/install.rs) treats as a disabled gate — nothing is
+// quarantined, so there is nothing to exempt. Shared between the writer
+// (`rewritePnpmWorkspaceYaml`) and the pending check
+// (`pnpmWorkspaceMinimumReleaseAgeExemptionsPending`) so they cannot drift.
+function pnpmAgeGateEnabled(value: unknown): boolean {
+  if (value === undefined || value === null) {
+    return false;
+  }
+  const age = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(age) && age > 0;
+}
+
 // The bootstrap placeholder used staged publishing; the real release uses
 // GitHub trusted publishing with provenance. pnpm ranks the former higher.
 // Use the same dependency metadata as vp toolchain. Exempt only the bundled
@@ -495,7 +510,9 @@ export function rewritePnpmWorkspaceYaml(
 
     // minimumReleaseAgeExclude: exempt the Vite+-managed packages (vite-plus,
     // @voidzero-dev/*, the ox* family, and the vitest family) from the age gate.
-    if (doc.has('minimumReleaseAge')) {
+    // Only an enabled gate quarantines anything; `minimumReleaseAge: 0` disables
+    // it, so a disabled gate gets no exemptions.
+    if (pnpmAgeGateEnabled(doc.get('minimumReleaseAge'))) {
       const existingExclude = doc.getIn(['minimumReleaseAgeExclude']);
       if (existingExclude && !isSeq(existingExclude)) {
         throw new Error('pnpm-workspace.yaml: minimumReleaseAgeExclude must be a sequence');
@@ -1399,8 +1416,9 @@ export function readPnpmWorkspaceOverrides(
 // `rewritePnpmWorkspaceYaml` would add. Used by the bootstrap pending check so an
 // otherwise-current workspace is not reported "already using Vite+" while the
 // freshly pinned versions would still be quarantined by the age gate. Gated on
-// `minimumReleaseAge` being present, mirroring the writer (no gate -> nothing to
-// exempt).
+// the release-age gate being enabled, mirroring the writer: pnpm treats
+// `minimumReleaseAge: 0` (or a negative value) as a disabled gate, and an
+// absent value is no gate on pnpm < 11 (no gate -> nothing to exempt).
 export function pnpmWorkspaceMinimumReleaseAgeExemptionsPending(projectPath: string): boolean {
   const pnpmWorkspaceYamlPath = path.join(projectPath, 'pnpm-workspace.yaml');
   if (!fs.existsSync(pnpmWorkspaceYamlPath)) {
@@ -1410,7 +1428,7 @@ export function pnpmWorkspaceMinimumReleaseAgeExemptionsPending(projectPath: str
     minimumReleaseAge?: unknown;
     minimumReleaseAgeExclude?: Array<string>;
   } | null;
-  if (!doc || doc.minimumReleaseAge === undefined) {
+  if (!doc || !pnpmAgeGateEnabled(doc.minimumReleaseAge)) {
     return false;
   }
   const existing = new Set(

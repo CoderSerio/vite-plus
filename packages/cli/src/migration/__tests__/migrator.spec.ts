@@ -4647,6 +4647,41 @@ describe('ensureVitePlusBootstrap', () => {
     expect(workspace.minimumReleaseAgeExclude).toBeUndefined();
   });
 
+  it.each([0, '0', -60])(
+    'does not add minimumReleaseAgeExclude when the pnpm age gate is disabled by minimumReleaseAge: %s',
+    (disabledGate) => {
+      fs.writeFileSync(
+        path.join(tmpDir, 'package.json'),
+        JSON.stringify({
+          name: 'test',
+          devDependencies: { 'vite-plus': 'catalog:' },
+          devEngines: {
+            packageManager: { name: 'pnpm', version: '10.33.0', onFail: 'download' },
+          },
+        }),
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, 'pnpm-workspace.yaml'),
+        [
+          'catalog:',
+          '  vite: npm:@voidzero-dev/vite-plus-core@latest',
+          '  vitest: npm:@voidzero-dev/vite-plus-test@latest',
+          `minimumReleaseAge: ${disabledGate}`,
+          '',
+        ].join('\n'),
+      );
+
+      ensureVitePlusBootstrap(makeWorkspaceInfo(tmpDir, PackageManager.pnpm));
+
+      const workspace = readYamlObject(path.join(tmpDir, 'pnpm-workspace.yaml')) as {
+        minimumReleaseAgeExclude?: Array<string>;
+      };
+      // A `minimumReleaseAge` of 0 (or less) disables the gate → nothing is
+      // held back, so there is nothing to exempt and no list is introduced.
+      expect(workspace.minimumReleaseAgeExclude).toBeUndefined();
+    },
+  );
+
   it.each(['example@1.0.0', 'tsrs@0.25.0-ts7.1.0-beta'])(
     'reconciles the bundled tsrs exception while preserving %s and pnpm trust checks',
     (existingException) => {
@@ -4895,6 +4930,51 @@ describe('ensureVitePlusBootstrap', () => {
     expect(workspace.minimumReleaseAgeExclude).toContain('vitest');
     expect(workspace.minimumReleaseAgeExclude).toContain('@vitest/*');
     expect(workspace.minimumReleaseAgeExclude).toContain('vite-plus');
+    expect(detectVitePlusBootstrapPending(tmpDir, PackageManager.pnpm)).toBe(false);
+  });
+
+  // Issue #3601: `minimumReleaseAge: 0` disables pnpm's age gate, so there is
+  // nothing to exempt. Both the writer and this pending check used to look at
+  // key presence only, so a disabled gate kept getting (and re-adding) the
+  // exclusion list and the workspace never converged to "already using Vite+".
+  it('does not treat a workspace whose age gate is disabled by minimumReleaseAge: 0 as pending', () => {
+    fs.writeFileSync(
+      path.join(tmpDir, 'package.json'),
+      JSON.stringify({
+        name: 'test',
+        devDependencies: { vite: 'catalog:', 'vite-plus': 'catalog:' },
+        devEngines: {
+          packageManager: { name: 'pnpm', version: '10.33.0', onFail: 'download' },
+        },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'pnpm-workspace.yaml'),
+      [
+        'catalog:',
+        '  vite: npm:@voidzero-dev/vite-plus-core@latest',
+        '  vite-plus: latest',
+        'overrides:',
+        "  'vite@*': 'catalog:'",
+        'peerDependencyRules:',
+        '  allowAny: [vite]',
+        '  allowedVersions:',
+        "    vite: '*'",
+        // The age gate is disabled: nothing is held back, so no exemptions
+        // are expected even though the key is present.
+        'minimumReleaseAge: 0',
+        '',
+      ].join('\n'),
+    );
+
+    expect(detectVitePlusBootstrapPending(tmpDir, PackageManager.pnpm)).toBe(false);
+
+    ensureVitePlusBootstrap(makeWorkspaceInfo(tmpDir, PackageManager.pnpm));
+
+    const workspace = readYamlObject(path.join(tmpDir, 'pnpm-workspace.yaml')) as {
+      minimumReleaseAgeExclude?: Array<string>;
+    };
+    expect(workspace.minimumReleaseAgeExclude).toBeUndefined();
     expect(detectVitePlusBootstrapPending(tmpDir, PackageManager.pnpm)).toBe(false);
   });
 
