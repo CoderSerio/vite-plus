@@ -6,4 +6,5 @@ Changing pack.minify while watching applies the new configuration, including on 
 
 ```
 pack --watch applied the updated minify option
+pack --watch applied the change to the imported config dependency
 ```

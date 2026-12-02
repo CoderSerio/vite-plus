@@ -26,6 +26,13 @@ function waitForBuild() {
   });
 }
 
+async function replaceAndWaitForBuild(file, contents) {
+  // Replace the complete file so the watcher cannot reload a temporarily empty config.
+  const temporary = file + '.tmp';
+  await writeFile(temporary, contents);
+  await Promise.all([waitForBuild(), rename(temporary, file)]);
+}
+
 try {
   // The onSuccess IPC message synchronizes edits with completed builds on every platform.
   await waitForBuild();
@@ -34,10 +41,11 @@ try {
   assert.match(before, /\n/);
 
   const config = await readFile('vite.config.ts', 'utf8');
-  // Replace the complete file so the watcher cannot reload a temporarily empty config.
-  await writeFile('vite.config.ts.tmp', config.replace('minify: false', 'minify: true'));
-  const rebuilt = waitForBuild();
-  await Promise.all([rebuilt, rename('vite.config.ts.tmp', 'vite.config.ts')]);
+  await writeFile('options.ts', 'export const minify = true;\n');
+  await replaceAndWaitForBuild(
+    'vite.config.ts',
+    "import { minify } from './options';\n" + config.replace('minify: false', 'minify'),
+  );
 
   const after = await readFile(output, 'utf8');
   assert.notEqual(after, before, 'the rebuilt output must use the updated pack configuration');
@@ -46,6 +54,10 @@ try {
     'the rebuilt output must be minified',
   );
   console.log('pack --watch applied the updated minify option');
+
+  await replaceAndWaitForBuild('options.ts', 'export const minify = false;\n');
+  assert.equal(await readFile(output, 'utf8'), before);
+  console.log('pack --watch applied the change to the imported config dependency');
 } catch (error) {
   console.error(logs);
   throw error;
