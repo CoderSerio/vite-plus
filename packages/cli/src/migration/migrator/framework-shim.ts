@@ -10,7 +10,8 @@ import type { MigrationReport } from '../report.ts';
 // project template (e.g. src/vite-env.d.ts in Vite svelte-ts, or
 // auto-generated tsconfig in SvelteKit) rather than this file.
 // https://svelte.dev/docs/svelte/typescript
-export type Framework = 'vue' | 'astro';
+export const SHIM_FRAMEWORKS = ['vue', 'astro'] as const;
+export type Framework = (typeof SHIM_FRAMEWORKS)[number];
 
 const FRAMEWORK_SHIMS: Record<Framework, string> = {
   // https://vuejs.org/guide/typescript/overview#volar-takeover-mode
@@ -38,7 +39,7 @@ export function detectFramework(projectPath: string): Array<Framework> {
     devDependencies?: Record<string, string>;
   };
   const allDeps = { ...pkg.dependencies, ...pkg.devDependencies };
-  return (['vue', 'astro'] as const).filter((framework) => !!allDeps[framework]);
+  return SHIM_FRAMEWORKS.filter((framework) => !!allDeps[framework]);
 }
 
 function getEnvDtsPath(projectPath: string): string {

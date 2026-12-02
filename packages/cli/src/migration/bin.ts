@@ -65,6 +65,7 @@ import {
   confirmTsNodeMigration,
   detectEslintProject,
   detectFramework,
+  SHIM_FRAMEWORKS,
   detectNodeVersionManagerFile,
   detectPendingCoreMigration,
   detectPrettierProject,
@@ -329,22 +330,21 @@ function getFrameworkShimCandidates(
   rootDir: string,
   packages?: Array<WorkspacePackage>,
 ): Array<Framework> {
-  const allDetectedFrameworks = new Set<Framework>(detectFramework(rootDir));
-  for (const pkg of packages ?? []) {
-    for (const framework of detectFramework(path.join(rootDir, pkg.path))) {
-      allDetectedFrameworks.add(framework);
+  const detected = new Set<Framework>();
+  const missingShims = new Set<Framework>();
+  for (const dir of getWorkspaceProjectPaths({ rootDir, packages })) {
+    for (const framework of detectFramework(dir)) {
+      detected.add(framework);
+      if (!missingShims.has(framework) && !hasFrameworkShim(dir, framework)) {
+        missingShims.add(framework);
+      }
+    }
+    if (missingShims.size === SHIM_FRAMEWORKS.length) {
+      break;
     }
   }
-
-  return [...allDetectedFrameworks].filter((framework) => {
-    if (detectFramework(rootDir).includes(framework) && !hasFrameworkShim(rootDir, framework)) {
-      return true;
-    }
-    return (packages ?? []).some((pkg) => {
-      const pkgPath = path.join(rootDir, pkg.path);
-      return detectFramework(pkgPath).includes(framework) && !hasFrameworkShim(pkgPath, framework);
-    });
-  });
+  // Keep prompt order even when a framework's first package already has its shim.
+  return [...detected].filter((framework) => missingShims.has(framework));
 }
 
 async function collectFrameworkShimFrameworks(
