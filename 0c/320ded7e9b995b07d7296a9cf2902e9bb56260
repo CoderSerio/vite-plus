@@ -1,0 +1,21 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/migration_add_git_hooks/snapshots/migration_add_git_hooks.md
+  s_d3ecf32c1fcc07::t_972d8bcd8d3ce2 108
+packages/cli/src/config/hooks.ts
+  s_d3ecf32c1fcc07::t_33f909494de8c0 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0c320ded7e9b995b07d7296a9cf2902e9bb56260",
+  "prompts": {},
+  "sessions": {
+    "s_d3ecf32c1fcc07": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8d15eff-ac17-4229-91b8-db7c67f07b86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
