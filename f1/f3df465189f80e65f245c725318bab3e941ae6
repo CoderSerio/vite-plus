@@ -1,0 +1,22 @@
+crates/vp_migration/src/script_rewrite.rs
+  s_7d1152791e2a5c::t_069abb926db852 308,310
+  s_7d1152791e2a5c::t_090968b9906ea3 49-51,53,57,240-246,248-257,265,298,320,331-337,453
+crates/vp_migration/src/eslint.rs
+  s_7d1152791e2a5c::t_cd531417c982a3 255-267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f1f3df465189f80e65f245c725318bab3e941ae6",
+  "prompts": {},
+  "sessions": {
+    "s_7d1152791e2a5c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a71-2071-7b03-aee9-1669424d0ab3",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
