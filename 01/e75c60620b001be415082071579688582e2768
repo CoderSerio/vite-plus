@@ -1,0 +1,23 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/migration_eslint_npx_wrapper/package.json
+  s_d3ecf32c1fcc07::t_b24544da0f8258 9-13
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/migration_eslint_npx_wrapper/snapshots.toml
+  s_d3ecf32c1fcc07::t_b91508a11a8670 6
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/migration_eslint_npx_wrapper/snapshots/migration_eslint_npx_wrapper.md
+  s_d3ecf32c1fcc07::t_0bbfebe5f34eda 18,30-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "01e75c60620b001be415082071579688582e2768",
+  "prompts": {},
+  "sessions": {
+    "s_d3ecf32c1fcc07": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8d15eff-ac17-4229-91b8-db7c67f07b86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
