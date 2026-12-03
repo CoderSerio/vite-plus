@@ -18,10 +18,10 @@ const PRETTIER_CONFIG: ScriptRewriteConfig = ScriptRewriteConfig {
         "--jsx-single-quote",
         "--bracket-same-line",
         "--use-tabs",
+        "--experimental-ternaries",
         "--debug-check",
         "--debug-print-doc",
         "--debug-benchmark",
-        "--debug-repeat",
         "--experimental-cli",
         "--ignore-unknown",
         "-u",
@@ -37,6 +37,7 @@ const PRETTIER_CONFIG: ScriptRewriteConfig = ScriptRewriteConfig {
         "--log-level",
         "--stdin-filepath",
         "--cursor-offset",
+        "--debug-repeat",
         "--range-start",
         "--range-end",
         "--config-precedence",
@@ -49,7 +50,6 @@ const PRETTIER_CONFIG: ScriptRewriteConfig = ScriptRewriteConfig {
         "--html-whitespace-sensitivity",
         "--quote-props",
         "--embedded-language-formatting",
-        "--experimental-ternaries",
     ],
     flag_conversions: &[FlagConversion {
         source_flags: &["--list-different", "-l", "-c"],
@@ -285,5 +285,15 @@ mod tests {
 
         // --parser flag
         assert_eq!(rewrite_prettier_script("prettier --parser typescript --write ."), "vp fmt .");
+
+        // --debug-repeat takes a count, which must not be left behind as a path
+        assert_eq!(rewrite_prettier_script("prettier --debug-repeat 5 ."), "vp fmt .");
+
+        // --experimental-ternaries is a boolean flag, so the next argument is kept
+        assert_eq!(
+            rewrite_prettier_script("prettier --experimental-ternaries --check ."),
+            "vp fmt --check ."
+        );
+        assert_eq!(rewrite_prettier_script("prettier --experimental-ternaries src"), "vp fmt src");
     }
 }
