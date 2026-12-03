@@ -1,0 +1,25 @@
+packages/cli/src/pack-bin.ts
+  s_5573383968fea1::t_67e2df47a5d196 155-157
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/pack_watch_config/vite.config.ts
+  s_5573383968fea1::t_67e2df47a5d196 1-2,6
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/pack_watch_config/pack-options.ts
+  s_5573383968fea1::t_67e2df47a5d196 1
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/pack_watch_config/verify.mjs
+  s_5573383968fea1::t_67e2df47a5d196 29-35,39-40,45,53-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "efb903a569758ff8c59a4a52f97793d3d628d400",
+  "prompts": {},
+  "sessions": {
+    "s_5573383968fea1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a239ba-ee9f-7bc3-8266-1bfb385483f6",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
