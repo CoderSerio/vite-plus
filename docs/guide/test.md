@@ -34,6 +34,12 @@ vp test run --coverage
 Unlike Vitest on its own, `vp test` does not stay in watch mode by default. Use `vp test` when you want a normal test run, and use `vp test watch` when you want to jump into watch mode.
 :::
 
+`--coverage` needs a [coverage provider](https://vitest.dev/guide/coverage.html), such as `@vitest/coverage-v8`. Install the version that matches the Vitest bundled with Vite+, shown by `vp toolchain vitest`:
+
+```bash
+vp add -D @vitest/coverage-v8@<vitest-version>
+```
+
 ## Configuration
 
 Put test configuration directly in the `test` block in `vite.config.ts` so all your configuration stays in one place. We do not recommend using `vitest.config.ts` with Vite+.
