@@ -1,0 +1,24 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/pack_watch_config/verify.mjs
+  s_5573383968fea1::t_6d10836e232617 58
+  s_5573383968fea1::t_56414f8216fbb8 53
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/pack_watch_config/snapshots/pack_watch_reloads_config.md
+  s_5573383968fea1::t_bd7c0741e4571f 3,8
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/pack_watch_config/snapshots.toml
+  s_5573383968fea1::t_56414f8216fbb8 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "207b4fbe6637c72e3950f5e82b0932f4ef0d88ad",
+  "prompts": {},
+  "sessions": {
+    "s_5573383968fea1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a239ba-ee9f-7bc3-8266-1bfb385483f6",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
