@@ -1,0 +1,33 @@
+packages/cli/src/create/bin.ts
+  s_dca4a95e2965e6::t_a1a05686d56a23 157-159
+packages/cli/src/create/discovery.ts
+  s_dca4a95e2965e6::t_0398af04f22f66 12-16,18
+packages/cli/src/create/__tests__/discovery.spec.ts
+  s_dca4a95e2965e6::t_be52c02f95a6f4 322-324,332-339
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/new_check/snapshots/new_check.global.md
+  s_dca4a95e2965e6::t_fb175411238ea6 80
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/new_check/snapshots/new_check.local.md
+  s_dca4a95e2965e6::t_999ae3cc54f222 80
+docs/config/create.md
+  s_dca4a95e2965e6::t_8ee9a045d9a44e 44-48
+docs/guide/create.md
+  s_dca4a95e2965e6::t_c49f828ae544ed 13,73,152-153,294,339-344
+docs/guide/global-cli.md
+  s_dca4a95e2965e6::t_cce114525f3c86 520-521
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b559c55ef7dbb536ee3fd5a34366e9dd2b5216c2",
+  "prompts": {},
+  "sessions": {
+    "s_dca4a95e2965e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c57abf55-4222-4b94-8385-8429fb2e9da3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
