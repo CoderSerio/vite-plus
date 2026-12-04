@@ -1,0 +1,35 @@
+docs/guide/create.md
+  s_5573383968fea1::t_73a7a7092ccf31 337-340,342
+  s_5573383968fea1::t_c62b671b2da6a0 13,292
+  s_5573383968fea1::t_37379b7934c75a 73,150-151,341
+packages/cli/src/create/__tests__/discovery.spec.ts
+  s_5573383968fea1::t_37379b7934c75a 12,14,282,284,288-291,297-302,318-334
+  s_5573383968fea1::t_605dd62ed77c49 335
+packages/cli/src/create/templates/remote.ts
+  s_5573383968fea1::t_37379b7934c75a 23,40,67,69
+docs/config/create.md
+  s_5573383968fea1::t_0bc53a2236672d 44-47
+  s_5573383968fea1::t_c62b671b2da6a0 48
+docs/guide/global-cli.md
+  s_5573383968fea1::t_0bc53a2236672d 520
+packages/cli/src/create/bin.ts
+  s_5573383968fea1::t_37379b7934c75a 81,616-617,624-625,627
+packages/cli/src/create/discovery.ts
+  s_5573383968fea1::t_37379b7934c75a 12-16,36-37,137-146,231,241-242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "925d257004918c1bf793cd53675c3bd634839557",
+  "prompts": {},
+  "sessions": {
+    "s_5573383968fea1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a239ba-ee9f-7bc3-8266-1bfb385483f6",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
