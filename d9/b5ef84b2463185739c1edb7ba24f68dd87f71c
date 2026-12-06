@@ -1,0 +1,22 @@
+packages/cli/src/create/__tests__/discovery.spec.ts
+  s_dca4a95e2965e6::t_b3c365bd620c3e 316-318
+  s_dca4a95e2965e6::t_24b6ac10a569cc 294-307
+packages/cli/src/create/discovery.ts
+  s_dca4a95e2965e6::t_3688760c53bef1 28,30-31,33-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d9b5ef84b2463185739c1edb7ba24f68dd87f71c",
+  "prompts": {},
+  "sessions": {
+    "s_dca4a95e2965e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c57abf55-4222-4b94-8385-8429fb2e9da3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
