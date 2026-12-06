@@ -291,6 +291,20 @@ describe('remote repository templates', () => {
     expect(getDegitSource('https://github.com/user/repo.git#feat/auth')).toBe(
       'user/repo#feat/auth',
     );
+    expect(getDegitSource('https://github.com/user/repo?tab=readme-ov-file')).toBe('user/repo');
+  });
+
+  it('should keep the subdirectory of GitHub https URLs', () => {
+    expect(getDegitSource('https://github.com/user/repo/templates/web')).toBe(
+      'user/repo/templates/web',
+    );
+    expect(getDegitSource('https://github.com/user/repo/templates/web#main')).toBe(
+      'user/repo/templates/web#main',
+    );
+    expect(getDegitSource('https://github.com/user/repo/tree/main/templates/web/')).toBe(
+      'user/repo/templates/web#main',
+    );
+    expect(getDegitSource('https://github.com/user/repo/tree/v2.0.0')).toBe('user/repo#v2.0.0');
   });
 
   it('should infer the repository name from GitHub templates', () => {
@@ -299,6 +313,9 @@ describe('remote repository templates', () => {
     expect(inferRemoteRepoName('github:nkzw-tech/fate-template#v2.0.0')).toBe('fate-template');
     expect(inferRemoteRepoName('github:nkzw-tech/fate-template#feat/auth')).toBe('fate-template');
     expect(inferRemoteRepoName('github:sxzz/tsdown-templates/vite-plus#main')).toBe('vite-plus');
+    expect(
+      inferRemoteRepoName('https://github.com/sxzz/tsdown-templates/tree/main/vite-plus'),
+    ).toBe('vite-plus');
     expect(inferRemoteRepoName('https://github.com/nkzw-tech/fate-template.git#feat/auth')).toBe(
       'fate-template',
     );

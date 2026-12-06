@@ -25,12 +25,16 @@ export function getDegitSource(url: string): string | null {
 
   const hashIndex = url.indexOf('#');
   const ref = hashIndex === -1 || hashIndex === url.length - 1 ? '' : url.slice(hashIndex);
-  const urlWithoutRef = hashIndex === -1 ? url : url.slice(0, hashIndex);
+  const urlWithoutRef = (hashIndex === -1 ? url : url.slice(0, hashIndex)).split('?', 1)[0];
 
-  // https://github.com/user/repo → user/repo
-  const match = urlWithoutRef.match(/github\.com\/([^/]+\/[^/]+)/);
+  // https://github.com/user/repo/sub/dir → user/repo/sub/dir
+  const match = urlWithoutRef.match(/github\.com\/([^/]+\/[^/]+)(.*)$/);
   if (match) {
-    return `${match[1].replace(/\.git$/, '')}${ref}`;
+    // Like GitLab's /-/tree/<ref>, GitHub tree URLs put the ref before the subdirectory.
+    const tree = match[2].match(/^\/tree\/([^/]+)(.*)$/);
+    const subdir = (tree ? tree[2] : match[2]).replace(/\/+$/, '');
+    const treeRef = !ref && tree ? `#${tree[1]}` : ref;
+    return `${match[1].replace(/\.git$/, '')}${subdir}${treeRef}`;
   }
 
   return null;
