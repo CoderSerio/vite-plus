@@ -1,0 +1,26 @@
+crates/vp_migration/src/create_template.rs
+  s_dca4a95e2965e6::t_348c8f9afedca1 161
+  s_dca4a95e2965e6::t_5db1029af26a78 306-307,314-355
+  s_dca4a95e2965e6::t_2c5720635b2bfc 20-21,24,27
+  s_dca4a95e2965e6::t_a4ae00ecfc0ca9 178-183,192-244
+  s_dca4a95e2965e6::t_1fd0b93f17911b 41-58
+  s_dca4a95e2965e6::t_811231a9dce6e7 356
+packages/cli/src/create/__tests__/register-template.spec.ts
+  s_dca4a95e2965e6::t_3a28a993710fd6 143-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "330db8a4eadafc5051222b4fe93434af4af32e5a",
+  "prompts": {},
+  "sessions": {
+    "s_dca4a95e2965e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c57abf55-4222-4b94-8385-8429fb2e9da3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
