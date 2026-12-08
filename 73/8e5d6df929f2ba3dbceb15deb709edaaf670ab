@@ -1,0 +1,21 @@
+packages/cli/src/migration/__tests__/vitest-v5-benchmarks.spec.ts
+  s_033e22bec0c359::t_e9c85dc0d0d824 413-445
+packages/cli/src/migration/vitest-v5/source.ts
+  s_033e22bec0c359::t_afb9cf5a22fbae 26,468-511,751-756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "738e5d6df929f2ba3dbceb15deb709edaaf670ab",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
