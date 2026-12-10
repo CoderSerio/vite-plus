@@ -1,0 +1,23 @@
+packages/cli/src/migration/__tests__/migrator.spec.ts
+  s_033e22bec0c359::t_3668f1fec4e17c 10447-10514
+packages/cli/src/migration/migrator/core-finalization.ts
+  s_033e22bec0c359::t_d131d125d9775a 28,60-67
+packages/cli/src/migration/migrator/git-hooks.ts
+  s_033e22bec0c359::t_896c1bdcc95c8b 25,33,37,454,509-581
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c224227062ac22f9883e02da94983f973f145aec",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
