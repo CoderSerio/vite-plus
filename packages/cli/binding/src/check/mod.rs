@@ -1,11 +1,14 @@
 mod analysis;
 
-use std::{sync::Arc, time::Instant};
+use std::{
+    sync::Arc,
+    time::{Instant, SystemTime},
+};
 
 use vp_error::Error;
 use vp_shared::output;
 use vt::ExitStatus;
-use vt_path::AbsolutePathBuf;
+use vt_path::{AbsolutePath, AbsolutePathBuf};
 
 use self::analysis::{
     LintMessageKind, analyze_fmt_check_output, analyze_lint_output, format_count, format_elapsed,
@@ -174,6 +177,14 @@ pub(crate) async fn execute_check(
         }
     }
 
+    // `vp staged` passes the staged files. Record their modification time and size,
+    // so the formatting pass after `lint --fix` can be skipped when lint wrote none of
+    // them. Oxlint only writes the files it fixes.
+    let formatted_files =
+        (fix && !no_fmt && lint_enabled && has_paths && status == ExitStatus::SUCCESS)
+            .then(|| snapshot_files(cwd, &paths))
+            .flatten();
+
     if run_lint_phase {
         let lint_message_kind = LintMessageKind::from_flags(lint_enabled, type_check_enabled);
         let mut args = config_args(resolved_vite_config.lint.is_some());
@@ -282,7 +293,10 @@ pub(crate) async fn execute_check(
 
     // Re-run fmt after lint --fix, since lint fixes can break formatting
     // (e.g. the curly rule adding braces to if-statements).
-    if fix && !no_fmt && lint_enabled {
+    let lint_changed_nothing = formatted_files.as_deref().is_some_and(files_unchanged);
+    if fix && !no_fmt && lint_enabled && lint_changed_nothing {
+        flush_deferred_pass_lines(&mut fmt_fix_started, &mut deferred_lint_pass);
+    } else if fix && !no_fmt && lint_enabled {
         let mut args = fmt_config_args;
         if suppress_unmatched {
             args.push("--no-error-on-unmatched-pattern".to_string());
@@ -320,6 +334,38 @@ pub(crate) async fn execute_check(
     Ok(first_failure.unwrap_or(status))
 }
 
+/// Modification time and size of a file, enough to tell whether a tool wrote it.
+type FileStamp = (SystemTime, u64);
+
+fn file_stamp(path: &AbsolutePath) -> Option<FileStamp> {
+    let metadata = std::fs::metadata(path).ok()?;
+    metadata.is_file().then_some(())?;
+    Some((metadata.modified().ok()?, metadata.len()))
+}
+
+/// Stamp the files named by `paths`. `None` unless every argument names an existing
+/// file, so directories, globs, and flags always get the second formatting pass.
+fn snapshot_files(
+    cwd: &AbsolutePath,
+    paths: &[String],
+) -> Option<Vec<(AbsolutePathBuf, FileStamp)>> {
+    paths
+        .iter()
+        .map(|arg| {
+            if arg.starts_with('-') {
+                return None;
+            }
+            let path = cwd.join(arg);
+            file_stamp(&path).map(|stamp| (path, stamp))
+        })
+        .collect()
+}
+
+/// Whether every stamped file still has the same modification time and size.
+fn files_unchanged(snapshot: &[(AbsolutePathBuf, FileStamp)]) -> bool {
+    snapshot.iter().all(|(path, stamp)| file_stamp(path) == Some(*stamp))
+}
+
 fn flush_deferred_pass_lines(
     fmt_fix_started: &mut Option<Instant>,
     deferred_lint_pass: &mut Option<(String, String)>,
@@ -345,4 +391,58 @@ fn combine_output(captured: CapturedCommandOutput) -> (ExitStatus, String) {
         format!("{}{}", captured.stdout, captured.stderr)
     };
     (captured.status, combined)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(paths: &[&str]) -> Vec<String> {
+        paths.iter().map(ToString::to_string).collect()
+    }
+
+    #[test]
+    fn snapshots_only_plain_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = AbsolutePath::new(dir.path()).unwrap();
+        std::fs::create_dir(dir.path().join("src")).unwrap();
+        std::fs::write(dir.path().join("src/a.ts"), "export const a = 1;\n").unwrap();
+
+        assert!(snapshot_files(cwd, &args(&["src/a.ts"])).is_some());
+        for paths in [&["src"][..], &["src/*.ts"], &["src/missing.ts"], &["src/a.ts", "--fix"]] {
+            assert!(snapshot_files(cwd, &args(paths)).is_none(), "{paths:?}");
+        }
+    }
+
+    #[test]
+    fn detects_lint_changes() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = AbsolutePath::new(dir.path()).unwrap();
+        let file = dir.path().join("a.ts");
+        std::fs::write(&file, "if (a) return 1;\n").unwrap();
+        let snapshot = snapshot_files(cwd, &args(&["a.ts"])).unwrap();
+        assert!(files_unchanged(&snapshot));
+
+        // A fix that changes the size.
+        std::fs::write(&file, "if (a) {return 1;}\n").unwrap();
+        assert!(!files_unchanged(&snapshot));
+    }
+
+    #[test]
+    fn detects_same_size_rewrite() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = AbsolutePath::new(dir.path()).unwrap();
+        let file = dir.path().join("a.ts");
+        std::fs::write(&file, "let a = 1;\n").unwrap();
+        let snapshot = snapshot_files(cwd, &args(&["a.ts"])).unwrap();
+
+        // Same length, newer modification time.
+        std::fs::write(&file, "var a = 1;\n").unwrap();
+        let later = snapshot[0].1.0 + std::time::Duration::from_secs(1);
+        std::fs::File::options().write(true).open(&file).unwrap().set_modified(later).unwrap();
+        assert!(!files_unchanged(&snapshot));
+
+        std::fs::remove_file(&file).unwrap();
+        assert!(!files_unchanged(&snapshot));
+    }
 }
