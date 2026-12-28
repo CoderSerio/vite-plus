@@ -1,0 +1,43 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/package.json
+  s_033e22bec0c359::t_655d9365d02771 1-11
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/snapshots.toml
+  s_033e22bec0c359::t_cd698e1910124e 1-10
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/suite/package.json
+  s_033e22bec0c359::t_18042584c117a1 1-12
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/suite/packages/app/package.json
+  s_033e22bec0c359::t_33775ed4852e53 1-8
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/suite/packages/utils/package.json
+  s_033e22bec0c359::t_a562dca0ef8ce0 1-8
+crates/vp_pm_cli/src/resolution/runner.rs
+  s_033e22bec0c359::t_e3d9d88d514481 223-241
+  h_ed42c6d3dc9941 242-292
+crates/vp_pm_cli/src/resolution/command.rs
+  s_033e22bec0c359::t_be2dd1cbf032fb 31
+crates/vp_pm_cli/src/resolution/commands/pack.rs
+  s_033e22bec0c359::t_46334bccd24c81 62,65
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/packages/app/dry-run.npmrc
+  h_ed42c6d3dc9941 1
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots.toml
+  h_ed42c6d3dc9941 29-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fbe23b6af0be004caaebdeef948690f9380a6d62",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  },
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
