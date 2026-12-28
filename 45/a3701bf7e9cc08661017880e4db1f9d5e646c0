@@ -1,0 +1,37 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots.toml
+  s_033e22bec0c359::t_eb61bed206b4c6 19-20,22-24,27-28
+crates/vp_pm_cli/src/resolution/commands/remove.rs
+  s_033e22bec0c359::t_0e93b29779c074 385-400
+crates/vp_pm_cli/src/resolution/runner.rs
+  s_033e22bec0c359::t_7a06ce0de69c77 124-140,142-144
+crates/vp_pm_cli/src/resolution/commands/add.rs
+  s_033e22bec0c359::t_d879917cdf9e1f 232-233
+crates/vp_pm_cli/src/resolution/commands/list.rs
+  s_033e22bec0c359::t_bbca8bea599ce3 99
+crates/vp_pm_cli/src/resolution/commands/outdated.rs
+  s_033e22bec0c359::t_bf1dfa1129cab9 135-136
+crates/vp_pm_cli/src/resolution/commands/publish.rs
+  s_033e22bec0c359::t_7563df2347ce4d 94-99
+crates/vp_pm_cli/src/resolution/commands/stage.rs
+  s_033e22bec0c359::t_0cd9ddcec40eea 188-189
+crates/vp_pm_cli/src/resolution/commands/unlink.rs
+  s_033e22bec0c359::t_e39a7b8d7404f2 28-29
+crates/vp_pm_cli/src/resolution/commands/update.rs
+  s_033e22bec0c359::t_e10a2722605f1e 98-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "45a3701bf7e9cc08661017880e4db1f9d5e646c0",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
