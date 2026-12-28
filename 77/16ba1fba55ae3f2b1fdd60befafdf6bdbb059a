@@ -1,0 +1,14 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/npm_remove_with_relative_userconfig.md
+  h_ed42c6d3dc9941 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7716ba1fba55ae3f2b1fdd60befafdf6bdbb059a",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
