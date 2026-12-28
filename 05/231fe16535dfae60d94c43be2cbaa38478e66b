@@ -1,0 +1,20 @@
+crates/vp_pm_cli/src/resolution/commands/pack.rs
+  h_ed42c6d3dc9941 57-59,65
+crates/vp_pm_cli/src/resolution/dialect.rs
+  h_ed42c6d3dc9941 65-69
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/snapshots/command_remove_npm10_nested_workspace.md
+  h_ed42c6d3dc9941 1-73
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/npm_remove_with_relative_userconfig.md
+  h_ed42c6d3dc9941 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "05231fe16535dfae60d94c43be2cbaa38478e66b",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
