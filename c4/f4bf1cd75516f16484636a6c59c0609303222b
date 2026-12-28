@@ -1,0 +1,21 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_add_npm10_with_workspace/snapshots/command_add_npm10_from_workspace_member.md
+  s_53d74bcb5c816e::t_205b6bb2851516 1-34
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_outdated_npm10_with_workspace/snapshots/command_outdated_npm10_from_workspace_member.md
+  s_53d74bcb5c816e::t_c03e7fd12c7533 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c4f4bf1cd75516f16484636a6c59c0609303222b",
+  "prompts": {},
+  "sessions": {
+    "s_53d74bcb5c816e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1884a-4624-7a93-a728-5ba63589118f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
