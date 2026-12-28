@@ -1,0 +1,16 @@
+crates/vp_pm_cli/src/resolution/commands/pack.rs
+  h_ed42c6d3dc9941 57-59,65
+crates/vp_pm_cli/src/resolution/dialect.rs
+  h_ed42c6d3dc9941 65-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f062d6b06f04ef598708ec275678138ab20ae1fe",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
