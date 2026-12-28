@@ -1,0 +1,25 @@
+crates/vp_pm_cli/src/resolution/command.rs
+  s_033e22bec0c359::t_e48cb44962e9a6 16-17,31,107-117
+crates/vp_pm_cli/src/resolution/commands/remove.rs
+  s_033e22bec0c359::t_67da41689e8b4a 82,385-400
+crates/vp_pm_cli/src/resolution/mod.rs
+  s_033e22bec0c359::t_167eb0a6be2964 14-15
+crates/vp_pm_cli/src/resolution/runner.rs
+  s_033e22bec0c359::t_8cd404461af774 3,31-32,35-36,40-50,124-144,151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "732a2456981456bbba3c8d8138a0f62270552d9d",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
