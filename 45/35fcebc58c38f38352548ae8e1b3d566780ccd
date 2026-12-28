@@ -1,0 +1,14 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/snapshots/command_remove_npm10_nested_workspace.md
+  h_ed42c6d3dc9941 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4535fcebc58c38f38352548ae8e1b3d566780ccd",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
