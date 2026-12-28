@@ -1,0 +1,29 @@
+crates/vp_pm_cli/src/resolution/runner.rs
+  s_9b3da83d5ec046::t_e6531798142e3f 4,31-32,38-42,51-58
+  s_9b3da83d5ec046::t_d300118a776d94 59-63,135
+crates/vp_pm_cli/src/resolution/command.rs
+  s_9b3da83d5ec046::t_e6531798142e3f 42
+  s_9b3da83d5ec046::t_40e6ab55375233 106-110
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots.toml
+  s_9b3da83d5ec046::t_b2acec850baafc 19-28
+crates/vp_pm_cli/src/resolution/commands/remove.rs
+  s_9b3da83d5ec046::t_e6531798142e3f 84-88,156,377,400,415-422
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/npm_remove_from_workspace_member.md
+  s_9b3da83d5ec046::t_6c2a8efca51da9 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "575a6d76d06346605cde5ab6f992011c3402d42f",
+  "prompts": {},
+  "sessions": {
+    "s_9b3da83d5ec046": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbbf-815a-7f13-953a-169a2627180a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
