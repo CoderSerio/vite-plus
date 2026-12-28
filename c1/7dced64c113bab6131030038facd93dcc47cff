@@ -1,0 +1,27 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_outdated_npm10_with_workspace/snapshots.toml
+  s_033e22bec0c359::t_28e0808d9b3d6e 14-23
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_add_npm10_with_workspace/snapshots.toml
+  s_033e22bec0c359::t_cc0ee303c3c5fa 21-28
+crates/vp_pm_cli/src/cli.rs
+  s_033e22bec0c359::t_c6ddb9af5572de 884-915
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_add_npm10_with_workspace/snapshots/command_add_npm10_from_workspace_member.md
+  s_033e22bec0c359::t_c587b7b0abdb8b 1-34
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_outdated_npm10_with_workspace/snapshots/command_outdated_npm10_from_workspace_member.md
+  s_033e22bec0c359::t_e05a5b95989e4b 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c17dced64c113bab6131030038facd93dcc47cff",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
