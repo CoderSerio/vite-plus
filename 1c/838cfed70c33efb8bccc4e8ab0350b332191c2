@@ -1,0 +1,18 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/packages/app/dry-run.npmrc
+  h_ed42c6d3dc9941 1
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots.toml
+  h_ed42c6d3dc9941 29-38
+crates/vp_pm_cli/src/resolution/runner.rs
+  h_ed42c6d3dc9941 236-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1c838cfed70c33efb8bccc4e8ab0350b332191c2",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
