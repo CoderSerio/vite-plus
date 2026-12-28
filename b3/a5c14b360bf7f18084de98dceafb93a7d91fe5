@@ -1,0 +1,42 @@
+crates/vp_pm_cli/src/resolution/command.rs
+  s_033e22bec0c359::t_87595c802eba65 18-19,33-40,70-76
+crates/vp_pm_cli/src/resolution/commands/pack.rs
+  s_033e22bec0c359::t_f91704b7eb202f 57-59,62-65,241
+crates/vp_pm_cli/src/resolution/runner.rs
+  s_033e22bec0c359::t_cb88ab666a6d93 31-32,37-42
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/command_remove_npm10_from_workspace_member.md
+  h_ed42c6d3dc9941 1-85
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_add_npm10_with_workspace/snapshots/command_add_npm10_from_workspace_member.md
+  s_53d74bcb5c816e::t_205b6bb2851516 1-34
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_outdated_npm10_with_workspace/snapshots/command_outdated_npm10_from_workspace_member.md
+  s_53d74bcb5c816e::t_c03e7fd12c7533 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b3a5c14b360bf7f18084de98dceafb93a7d91fe5",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  },
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    },
+    "s_53d74bcb5c816e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1884a-4624-7a93-a728-5ba63589118f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
