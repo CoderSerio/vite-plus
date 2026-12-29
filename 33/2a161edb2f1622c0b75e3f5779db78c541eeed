@@ -1,0 +1,16 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots.toml
+  h_ed42c6d3dc9941 45
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/npm_remove_keeps_global_npmrc.md
+  h_ed42c6d3dc9941 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "332a161edb2f1622c0b75e3f5779db78c541eeed",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
