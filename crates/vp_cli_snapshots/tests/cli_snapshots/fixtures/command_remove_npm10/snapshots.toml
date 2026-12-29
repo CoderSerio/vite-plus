@@ -7,6 +7,17 @@ steps = [
 ]
 
 [[case]]
+name = "npm_remove_preserves_absolute_userconfig"
+vp = "global"
+steps = [
+  { argv = ["vp", "add", "testnpm2", "--", "--no-audit"], snapshot = false },
+  { argv = ["vpt", "write-file", "dry run.npmrc", "dry-run=true"], snapshot = false },
+  { argv = ["node", "remove-with-userconfig.cjs"], comment = "Keep the absolute --userconfig path intact so npm honors dry-run and leaves testnpm2 in package.json." },
+  ["vpt", "print-file", "package.json"],
+  ["vpt", "stat-file", "node_modules/testnpm2/package.json", "--assert", "file"],
+]
+
+[[case]]
 name = "command_remove_npm10"
 vp = "global"
 skip-platforms = ["windows"]

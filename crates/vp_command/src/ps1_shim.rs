@@ -23,9 +23,10 @@
 //! pipe or null. In this case, there is no terminal that the Ctrl+C prompt can
 //! damage. Use the `.cmd` file.
 //!
-//! Do not rewrite when `PowerShell` would split an argument. After `-File`, it
-//! reads `--registry=https://example.com` as a parameter name and a value, so
-//! the tool gets `--registry=https` and `//example.com`. Use the `.cmd` file.
+//! Keep the `.cmd` shim for options containing a colon. With `-File`, PowerShell
+//! 7 splits `--registry=https://example.com` into `--registry=https` and
+//! `//example.com`. Windows PowerShell 5.1 preserves that URL but can still
+//! split options such as `-r:z`.
 //!
 //! See <https://github.com/voidzero-dev/vite-plus/issues/1489>
 //! and <https://github.com/voidzero-dev/vite-plus/issues/1176>.
@@ -46,7 +47,7 @@ use vt_powershell::{POWERSHELL_PREFIX, find_ps1_sibling, is_stdin_terminal, powe
 /// - not on Windows,
 /// - no `PowerShell` host (`pwsh.exe` or `powershell.exe`) is on PATH,
 /// - standard input is not a terminal,
-/// - `PowerShell` would split one of `args`,
+/// - `PowerShell` could split one of `args`,
 /// - the resolved path is not in the Vite+ data root or a
 ///   `node_modules/.bin/` directory,
 /// - the resolved path is not a `.cmd` (case-insensitive),
@@ -60,7 +61,7 @@ pub fn rewrite_cmd_to_powershell(
     // here is also a TTY in the child. The `vt_powershell` crate shares
     // `is_stdin_terminal` with `vt_plan::ps1_shim`.
     let host = powershell_host()?;
-    if args.into_iter().any(|arg| is_split_by_powershell(arg.as_ref())) {
+    if args.into_iter().any(|arg| powershell_may_split(arg.as_ref())) {
         return None;
     }
     // Vite+ managed shims are under the data root (`<DATA>/js_runtime/…`,
@@ -69,9 +70,8 @@ pub fn rewrite_cmd_to_powershell(
     rewrite_in_scope(resolved, Some(config.dirs.data.as_absolute_path()), host, is_stdin_terminal())
 }
 
-/// `PowerShell` splits an argument at the first colon when it starts with a dash.
-/// It also accepts the en dash, em dash, and horizontal bar as a dash.
-fn is_split_by_powershell(arg: &OsStr) -> bool {
+/// `PowerShell` also accepts the en dash, em dash, and horizontal bar as a dash.
+fn powershell_may_split(arg: &OsStr) -> bool {
     let arg = arg.to_string_lossy();
     arg.starts_with(['-', '\u{2013}', '\u{2014}', '\u{2015}']) && arg.contains(':')
 }
@@ -144,12 +144,12 @@ mod tests {
     }
 
     #[test]
-    fn detects_arguments_split_by_powershell() {
+    fn detects_arguments_powershell_may_split() {
         for arg in ["--registry=https://example.com", r"--prefix=C:\repo", "-r:z", "\u{2013}x:y"] {
-            assert!(is_split_by_powershell(OsStr::new(arg)), "{arg}");
+            assert!(powershell_may_split(OsStr::new(arg)), "{arg}");
         }
         for arg in ["--registry", "https://example.com", "npm:react@19", "--flag=a=b", "--", ""] {
-            assert!(!is_split_by_powershell(OsStr::new(arg)), "{arg}");
+            assert!(!powershell_may_split(OsStr::new(arg)), "{arg}");
         }
     }
 
