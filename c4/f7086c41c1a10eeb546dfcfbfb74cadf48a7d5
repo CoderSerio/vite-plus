@@ -1,0 +1,25 @@
+crates/vp_command/src/ps1_shim.rs
+  s_033e22bec0c359::t_cfa95f86e22de9 26-29,33,49,57,63-65,72-78,146-155
+crates/vp_global_cli/src/shim/exec.rs
+  s_033e22bec0c359::t_4766dce4e35633 38
+crates/vp_pm_cli/src/yarn_path.rs
+  s_033e22bec0c359::t_0de7087d2a468c 82
+packages/cli/binding/src/cli/handler.rs
+  s_033e22bec0c359::t_bce891d937e019 250-252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c4f7086c41c1a10eeb546dfcfbfb74cadf48a7d5",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "unknown"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
