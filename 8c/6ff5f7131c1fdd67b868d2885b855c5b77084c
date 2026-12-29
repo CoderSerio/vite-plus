@@ -1,0 +1,19 @@
+crates/vp_pm_cli/src/resolution/commands/add.rs
+  s_033e22bec0c359::t_0fb8e442489f6e 232-234,236-238,638-641
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8c6ff5f7131c1fdd67b868d2885b855c5b77084c",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "unknown"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
