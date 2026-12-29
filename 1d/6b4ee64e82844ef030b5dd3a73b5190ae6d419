@@ -1,0 +1,41 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/package.json
+  s_033e22bec0c359::t_566845e1b79b27 1-11
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/pnpm-workspace.yaml
+  s_033e22bec0c359::t_62555dfee500af 1-2
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/snapshots.toml
+  s_033e22bec0c359::t_4fa01d8a8b102b 1-10
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/snapshots/command_remove_npm10_nested_workspace.md
+  s_033e22bec0c359::t_e51c855bb90ddd 1-74
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/suite/package.json
+  s_033e22bec0c359::t_c6ffc92c3b5c08 1-12
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/suite/packages/app/package.json
+  s_033e22bec0c359::t_5b4a6ae19ed737 1-8
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_nested_workspace/suite/packages/utils/package.json
+  s_033e22bec0c359::t_20f8c6cfd76c32 1-8
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/packages/app/dry-run.npmrc
+  s_033e22bec0c359::t_48f4bca210423f 1
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots.toml
+  s_033e22bec0c359::t_cddde4cce3c8ae 19-38
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/npm_remove_from_workspace_member.md
+  s_033e22bec0c359::t_a06feff6e126d4 1-53
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_remove_npm10_with_workspace/snapshots/npm_remove_with_relative_userconfig.md
+  s_033e22bec0c359::t_eba7c194a85355 1-40
+crates/vp_pm_cli/src/cli.rs
+  s_033e22bec0c359::t_01bbf5a887252c 884-898
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1d6b4ee64e82844ef030b5dd3a73b5190ae6d419",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "unknown"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
