@@ -1,0 +1,21 @@
+crates/vp_pm_cli/src/resolution/commands/unlink.rs
+  s_8a04dfa043c706::t_8bd9a4dc75086b 28-29
+crates/vp_pm_cli/src/resolution/commands/update.rs
+  s_8a04dfa043c706::t_3f7eca8b7748d9 98-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7ff4a1f3ddc30c7d0ef459f34a0479b7bc8ca7db",
+  "prompts": {},
+  "sessions": {
+    "s_8a04dfa043c706": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfbc-52bb-7663-957c-b7ca84e4de71",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
