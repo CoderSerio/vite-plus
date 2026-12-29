@@ -1,0 +1,19 @@
+crates/vp_pm_cli/src/resolution/runner.rs
+  s_033e22bec0c359::t_d50e1e0622bfa3 41,45-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "73f5aaadbb5b2e4be90ad0edcff85cc327bf56a8",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "unknown"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
