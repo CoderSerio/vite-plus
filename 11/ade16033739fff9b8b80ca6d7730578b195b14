@@ -1,0 +1,14 @@
+crates/vp_pm_cli/src/resolution/runner.rs
+  h_ed42c6d3dc9941 35-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "11ade16033739fff9b8b80ca6d7730578b195b14",
+  "prompts": {},
+  "humans": {
+    "h_ed42c6d3dc9941": {
+      "author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
