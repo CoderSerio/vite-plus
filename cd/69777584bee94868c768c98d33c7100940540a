@@ -1,0 +1,23 @@
+crates/vp_pm_cli/src/cli.rs
+  s_033e22bec0c359::t_47f9c90eea4129 897-900
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_update_npm10_with_workspace/snapshots.toml
+  s_033e22bec0c359::t_0b1ee9d9b97a59 19-29
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/command_update_npm10_with_workspace/snapshots/npm_update_and_unlink_from_workspace_member.md
+  s_033e22bec0c359::t_679460aeb5fed7 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "cd69777584bee94868c768c98d33c7100940540a",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "unknown"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
