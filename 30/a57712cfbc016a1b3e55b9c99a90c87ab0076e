@@ -1,0 +1,25 @@
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/shim_windows_powershell/assert.cjs
+  s_033e22bec0c359::t_c0c90d260529f3 4-5,9-11
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/shim_windows_powershell/snapshots.toml
+  s_033e22bec0c359::t_28885f1819f937 26,54
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/shim_windows_powershell/snapshots/npm_uses_powershell_for_interactive_shim.md
+  s_033e22bec0c359::t_40323e0c305fa6 23-32
+crates/vp_cli_snapshots/tests/cli_snapshots/fixtures/shim_windows_powershell/snapshots/run_rewrites_managed_npm.md
+  s_033e22bec0c359::t_af54ff0f4a4ca5 13-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "30a57712cfbc016a1b3e55b9c99a90c87ab0076e",
+  "prompts": {},
+  "sessions": {
+    "s_033e22bec0c359": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "346424bd-f40f-4818-9a60-2ef78da27006",
+        "model": "unknown"
+      },
+      "human_author": "Carbon <carbon1024@foxmail.com>"
+    }
+  }
+}
